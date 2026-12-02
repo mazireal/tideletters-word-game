@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideletters — weave words before the tide rises</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>TIDELETTERS</h1>
+      <p class="tagline">Weave words on the shore before the Caspian tide takes the letters.</p>
+    </div>
+    <div class="shore-progress" aria-label="Shore progress">
+      <span id="shore-name">Shore 1 · Anzali</span>
+      <div class="shore-dots" id="shore-dots"></div>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div class="hud-card score-card">
+      <span class="hud-label">Score</span>
+      <strong id="score-value">0</strong>
+      <span class="hud-sub">target <b id="target-value">260</b></span>
+      <div class="score-bar"><div id="score-fill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Casts left</span>
+      <strong id="casts-value">12</strong>
+      <span class="hud-sub">nets to throw</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Streak</span>
+      <strong id="streak-value">×1</strong>
+      <span class="hud-sub" id="streak-sub">chain good words</span>
+    </div>
+    <div class="hud-card tide-card">
+      <span class="hud-label">Tide</span>
+      <strong id="tide-value">calm</strong>
+      <span class="hud-sub" id="tide-sub">next flood in 3 casts</span>
+      <div class="tide-bar"><div id="tide-fill"></div></div>
+    </div>
+  </section>
+
+  <section id="play-area">
+    <div id="board-wrap">
+      <div id="board" role="grid" aria-label="Letter shore"></div>
+      <div id="float-layer"></div>
+      <p class="board-legend">★ golden shell pays +50% · ≈ flooded shells are lost to the tide · numbers show your trace order</p>
+    </div>
+
+    <aside id="side">
+      <div class="word-box">
+        <span class="hud-label">Your net</span>
+        <div id="current-word">—</div>
+        <div id="word-meta">click neighbouring shells to trace a word</div>
+      </div>
+      <div id="message" role="status">Trace a word of 3+ letters, then cast your net.</div>
+      <div class="controls">
+        <button id="cast-btn" class="primary">Cast net · Enter</button>
+        <button id="undo-btn">Undo · ⌫</button>
+        <button id="clear-btn">Clear · Esc</button>
+        <button id="howto-btn">How to play</button>
+      </div>
+      <div class="found-box">
+        <h2>Words netted <span id="found-count"></span></h2>
+        <ul id="found-list"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <section id="howto" class="panel" hidden>
+    <h2>How to play</h2>
+    <p><b>The twist:</b> the shore is alive. Every cast lets the tide creep in — after every 3 casts the lowest row of shells floods and its letters are gone. Golden shells pay +50% when your word swims through them, and chaining good words builds a streak multiplier up to ×3.</p>
+    <ul>
+      <li><b>Trace:</b> click neighbouring shells (diagonals count) to spell a word of 3+ letters. A shell cannot be used twice in one word.</li>
+      <li><b>Cast:</b> press Enter or “Cast net”. A real word scores by length; a miss or a repeat breaks your streak.</li>
+      <li><b>Undo / Clear:</b> Backspace removes the last shell, Esc empties the net.</li>
+      <li><b>Win a shore:</b> reach the score target before your 12 casts run out. Clear all 3 shores to finish the crossing.</li>
+      <li><b>Scoring:</b> 3 letters 10 · 4 → 20 · 5 → 35 · 6 → 55 · 7 → 80 · 8+ → 110, times your streak, plus golden-shell bonuses.</li>
+    </ul>
+    <button id="howto-close" class="primary">Back to the shore</button>
+  </section>
+
+  <section id="end-screen" class="panel" hidden>
+    <h2 id="end-title">Shore cleared</h2>
+    <p id="end-text"></p>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="breakdown" id="breakdown"></div>
+    <p id="end-tip"></p>
+    <button id="end-btn" class="primary">Next shore</button>
+  </section>
+
+  <footer>
+    <span>Keyboard: type letters to trace · Enter casts · ⌫ undo · Esc clear · H how-to</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
